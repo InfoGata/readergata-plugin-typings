@@ -100,7 +100,7 @@ ___
 
 ### onChangeTheme
 
-▸ **onChangeTheme**(`theme`): `Promise`<`void`\>
+▸ `Optional` **onChangeTheme**(`theme`): `Promise`<`void`\>
 
 Callback method that is called after a users changes theme
 

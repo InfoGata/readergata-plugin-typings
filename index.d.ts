@@ -60,7 +60,7 @@ declare global {
     /**
      * Callback method that is called after a users changes theme
      */
-    onChangeTheme(theme: Theme): Promise<void>;
+    onChangeTheme?(theme: Theme): Promise<void>;
   }
 
   interface Publication {

@@ -19,6 +19,7 @@ custom_edit_url: null
 - [ManifestAuthentication](interfaces/ManifestAuthentication.md)
 - [ManifestOptions](interfaces/ManifestOptions.md)
 - [NotificationMessage](interfaces/NotificationMessage.md)
+- [PageInfo](interfaces/PageInfo.md)
 - [PluginInfo](interfaces/PluginInfo.md)
 - [Publication](interfaces/Publication.md)
 - [PublicationSource](interfaces/PublicationSource.md)
@@ -51,10 +52,11 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `hasSearch?` | `boolean` |
-| `searchInfo?` | `string` |
+| Name | Type | Description |
+| :------ | :------ | :------ |
+| `hasSearch?` | `boolean` | - |
+| `pageInfo?` | [`PageInfo`](interfaces/PageInfo.md) | Page that was returned. Set this to let ReaderGata show next/previous page controls for this feed. |
+| `searchInfo?` | `string` | - |
 
 ___
 

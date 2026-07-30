@@ -14,6 +14,14 @@ custom_edit_url: null
 
 ___
 
+### pageInfo
+
+• `Optional` **pageInfo**: [`PageInfo`](PageInfo.md)
+
+Current page to search.
+
+___
+
 ### query
 
 • **query**: `string`

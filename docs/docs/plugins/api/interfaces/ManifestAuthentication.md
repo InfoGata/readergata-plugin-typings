@@ -20,6 +20,15 @@ ___
 
 ___
 
+### domainHeadersToFind
+
+• `Optional` **domainHeadersToFind**: `Record`<`string`, `string`[]\>
+
+Headers to capture per domain, keyed by domain. Captured headers are
+sent with `networkRequest` calls to that domain.
+
+___
+
 ### headersToFind
 
 • `Optional` **headersToFind**: `string`[]

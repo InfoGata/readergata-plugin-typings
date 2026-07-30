@@ -132,6 +132,33 @@ declare global {
 
   interface GetFeedRequest {
     apiId?: string;
+    /**
+     * Current page to retrieve.
+     */
+    pageInfo?: PageInfo;
+  }
+
+  interface PageInfo {
+    /**
+     * Total number of results returned
+     */
+    totalResults?: number;
+    /**
+     * Number of results on current page
+     */
+    resultsPerPage: number;
+    /**
+     * Current offset in the number of totalResults
+     */
+    offset: number;
+    /**
+     * Optional string containing information about next page. For example, a url to the next page.
+     */
+    nextPage?: string;
+    /**
+     * Optional string containing information about previous page. For example, a url to the next page.
+     */
+    prevPage?: string;
   }
 
   interface Catalog {
@@ -153,6 +180,10 @@ declare global {
     apiId?: string;
     searchInfo?: string;
     query: string;
+    /**
+     * Current page to search.
+     */
+    pageInfo?: PageInfo;
   }
 
   interface GetPublicationRequest {
@@ -186,6 +217,11 @@ declare global {
   type FeedInfo = {
     hasSearch?: boolean;
     searchInfo?: string;
+    /**
+     * Page that was returned. Set this to let ReaderGata show
+     * next/previous page controls for this feed.
+     */
+    pageInfo?: PageInfo;
   };
 
   type Feed = (CatalogFeed | PublicationFeed) & FeedInfo;
@@ -236,12 +272,25 @@ declare global {
     name: string;
     script: string;
     id?: string;
+    /**
+     * Short, readable name requested for use in ReaderGata urls,
+     * for example `/s/opds/feed`. Only a request: plugin ids remain the
+     * identity, and ReaderGata may assign a different alias if this one is
+     * already taken or the user renames it.
+     */
+    alias?: string;
     version?: string;
     description?: string;
     options?: string | ManifestOptions;
     homepage?: string;
     updateUrl?: string;
     authentication?: ManifestAuthentication;
+    /**
+     * Url match patterns for the sites this plugin provides content for.
+     * Used by the InfoGata extension to offer opening a matching page
+     * in ReaderGata.
+     */
+    siteMatch?: string[];
   }
 
   interface ManifestOptions {
@@ -254,6 +303,11 @@ declare global {
     cookiesToFind?: string[];
     loginButton?: string;
     headersToFind?: string[];
+    /**
+     * Headers to capture per domain, keyed by domain. Captured headers are
+     * sent with `networkRequest` calls to that domain.
+     */
+    domainHeadersToFind?: Record<string, string[]>;
     completionUrl?: string;
   }
 

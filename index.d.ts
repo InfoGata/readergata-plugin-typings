@@ -89,6 +89,10 @@ declare global {
      * Plugin Id of plugin where Publication was retrieved from. Set by ReaderGata.
      */
     pluginId?: string;
+    /**
+     * Url that points to third party service where the publication was retrieved from
+     */
+    originalUrl?: string;
   }
 
   interface PublicationSource {

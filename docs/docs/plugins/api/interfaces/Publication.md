@@ -32,6 +32,14 @@ Images associated with publication
 
 ___
 
+### originalUrl
+
+• `Optional` **originalUrl**: `string`
+
+Url that points to third party service where the publication was retrieved from
+
+___
+
 ### pluginId
 
 • `Optional` **pluginId**: `string`

@@ -11,6 +11,9 @@ custom_edit_url: null
 - [Application](interfaces/Application.md)
 - [Author](interfaces/Author.md)
 - [Catalog](interfaces/Catalog.md)
+- [Filter](interfaces/Filter.md)
+- [FilterInfo](interfaces/FilterInfo.md)
+- [FilterOption](interfaces/FilterOption.md)
 - [GetFeedRequest](interfaces/GetFeedRequest.md)
 - [GetPublicationRequest](interfaces/GetPublicationRequest.md)
 - [GetPublicationResponse](interfaces/GetPublicationResponse.md)
@@ -54,9 +57,16 @@ ___
 
 | Name | Type | Description |
 | :------ | :------ | :------ |
+| `filterInfo?` | [`FilterInfo`](interfaces/FilterInfo.md) | Filters this feed supports. Set this to let ReaderGata show filter controls for this feed. The chosen values come back on the next `GetFeedRequest` or `SearchRequest` as `filters`. |
 | `hasSearch?` | `boolean` | - |
 | `pageInfo?` | [`PageInfo`](interfaces/PageInfo.md) | Page that was returned. Set this to let ReaderGata show next/previous page controls for this feed. |
 | `searchInfo?` | `string` | - |
+
+___
+
+### FilterType
+
+Ƭ **FilterType**: ``"radio"`` \| ``"select"`` \| ``"text"``
 
 ___
 

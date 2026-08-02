@@ -136,6 +136,11 @@ declare global {
      * Current page to retrieve.
      */
     pageInfo?: PageInfo;
+    /**
+     * Filter values the user chose, keyed by `Filter.id`. Only ids the feed
+     * advertised in its `filterInfo` appear here.
+     */
+    filters?: Record<string, string>;
   }
 
   interface PageInfo {
@@ -184,6 +189,11 @@ declare global {
      * Current page to search.
      */
     pageInfo?: PageInfo;
+    /**
+     * Filter values the user chose, keyed by `Filter.id`. Only ids the feed
+     * advertised in its `filterInfo` appear here.
+     */
+    filters?: Record<string, string>;
   }
 
   interface GetPublicationRequest {
@@ -222,9 +232,54 @@ declare global {
      * next/previous page controls for this feed.
      */
     pageInfo?: PageInfo;
+    /**
+     * Filters this feed supports. Set this to let ReaderGata show filter
+     * controls for this feed. The chosen values come back on the next
+     * `GetFeedRequest` or `SearchRequest` as `filters`.
+     */
+    filterInfo?: FilterInfo;
   };
 
   type Feed = (CatalogFeed | PublicationFeed) & FeedInfo;
+
+  /**
+   * Information used for filtering feeds and search requests.
+   */
+  interface FilterInfo {
+    filters: Filter[];
+  }
+
+  type FilterType = "radio" | "select" | "text";
+
+  interface Filter {
+    /**
+     * Unique identifier of filter.
+     */
+    id: string;
+    /**
+     * Name of filter that will be displayed to user.
+     */
+    displayName: string;
+    /**
+     * Type of filter used to determine if filter will be displayed
+     * as a radio field, select tag, or text field.
+     */
+    type: FilterType;
+    /**
+     * Value that this filter is set to.
+     */
+    value?: string;
+    /**
+     * Selectable options for filter used when filter
+     * is type "radio" or "select"
+     */
+    options?: FilterOption[];
+  }
+
+  interface FilterOption {
+    displayName: string;
+    value: string;
+  }
 
   interface PluginInfo {
     /**

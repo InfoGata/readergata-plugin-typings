@@ -14,6 +14,15 @@ custom_edit_url: null
 
 ___
 
+### filters
+
+• `Optional` **filters**: `Record`<`string`, `string`\>
+
+Filter values the user chose, keyed by `Filter.id`. Only ids the feed
+advertised in its `filterInfo` appear here.
+
+___
+
 ### pageInfo
 
 • `Optional` **pageInfo**: [`PageInfo`](PageInfo.md)

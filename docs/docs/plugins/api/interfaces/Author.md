@@ -13,3 +13,11 @@ custom_edit_url: null
 • **name**: `string`
 
 Name of author
+
+___
+
+### url
+
+• `Optional` **url**: `string`
+
+Page about the author on the third party service.

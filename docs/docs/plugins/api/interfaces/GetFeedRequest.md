@@ -25,6 +25,6 @@ ___
 
 ### pageInfo
 
-• `Optional` **pageInfo**: [`PageInfo`](PageInfo.md)
+• `Optional` **pageInfo**: [`PageRequest`](PageRequest.md)
 
 Current page to retrieve.

@@ -1,7 +1,7 @@
 ---
-id: "GetPublicationResponse"
-title: "Interface: GetPublicationResponse"
-sidebar_label: "GetPublicationResponse"
+id: "GetPublicationSourceResponse"
+title: "Interface: GetPublicationSourceResponse"
+sidebar_label: "GetPublicationSourceResponse"
 sidebar_position: 0
 custom_edit_url: null
 ---

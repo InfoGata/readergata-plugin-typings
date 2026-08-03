@@ -134,21 +134,46 @@ Callback method to retreive catalogs and lists of publications
 
 ___
 
-### onGetPublication
+### onGetPublicationDetails
 
-▸ `Optional` **onGetPublication**(`request`): `Promise`<[`GetPublicationResponse`](GetPublicationResponse.md)\>
+▸ `Optional` **onGetPublicationDetails**(`request`): `Promise`<[`Publication`](Publication.md)\>
 
-Callback method to get binary version of a publication rather than a url
+Callback method to get the full metadata of a single publication from
+its `apiId`.
+
+Implement it to give each publication a page of its own that can be
+linked to directly. Without it a publication is only ever as complete as
+the feed that listed it, and a link to one does not survive being shared:
+ReaderGata has no other way to turn an `apiId` back into a `Publication`.
 
 #### Parameters
 
 | Name | Type |
 | :------ | :------ |
-| `request` | [`GetPublicationRequest`](GetPublicationRequest.md) |
+| `request` | [`GetPublicationDetailsRequest`](GetPublicationDetailsRequest.md) |
 
 #### Returns
 
-`Promise`<[`GetPublicationResponse`](GetPublicationResponse.md)\>
+`Promise`<[`Publication`](Publication.md)\>
+
+___
+
+### onGetPublicationSource
+
+▸ `Optional` **onGetPublicationSource**(`request`): `Promise`<[`GetPublicationSourceResponse`](GetPublicationSourceResponse.md)\>
+
+Callback method to resolve a `PublicationSource` the user chose into the
+bytes or url ReaderGata opens.
+
+#### Parameters
+
+| Name | Type |
+| :------ | :------ |
+| `request` | [`GetPublicationSourceRequest`](GetPublicationSourceRequest.md) |
+
+#### Returns
+
+`Promise`<[`GetPublicationSourceResponse`](GetPublicationSourceResponse.md)\>
 
 ___
 

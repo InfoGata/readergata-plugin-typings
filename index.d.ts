@@ -40,11 +40,24 @@ declare global {
      */
     onUiMessage?(message: any): Promise<void>;
     /**
-     * Callback method to get binary version of a publication rather than a url
+     * Callback method to resolve a `PublicationSource` the user chose into the
+     * bytes or url ReaderGata opens.
      */
-    onGetPublication?(
-      request: GetPublicationRequest
-    ): Promise<GetPublicationResponse>;
+    onGetPublicationSource?(
+      request: GetPublicationSourceRequest
+    ): Promise<GetPublicationSourceResponse>;
+    /**
+     * Callback method to get the full metadata of a single publication from
+     * its `apiId`.
+     *
+     * Implement it to give each publication a page of its own that can be
+     * linked to directly. Without it a publication is only ever as complete as
+     * the feed that listed it, and a link to one does not survive being shared:
+     * ReaderGata has no other way to turn an `apiId` back into a `Publication`.
+     */
+    onGetPublicationDetails?(
+      request: GetPublicationDetailsRequest
+    ): Promise<Publication>;
     /**
      * Callback method to search for publications
      */
@@ -69,11 +82,16 @@ declare global {
      */
     title: string;
     /**
+     * Secondary title, shown under the title.
+     */
+    subtitle?: string;
+    /**
      * Images associated with publication
      */
     images?: ImageInfo[];
     /**
-     * Summary of publication
+     * Summary of publication. May contain html, which ReaderGata sanitizes
+     * before rendering.
      */
     summary?: string;
     /**
@@ -81,7 +99,50 @@ declare global {
      */
     authors?: Author[];
     /**
+     * Name of the publisher.
+     */
+    publisher?: string;
+    /**
+     * Languages of the publication. BCP 47 tags where the source provides
+     * them, otherwise whatever the source calls them ("English", "eng").
+     */
+    languages?: string[];
+    /**
+     * Publication date as an ISO 8601 string: "2019", "2019-04-02" or a full
+     * timestamp. A string rather than a `Date` because values cross the plugin
+     * frame's postMessage boundary, which a `Date` does not survive intact.
+     */
+    published?: string;
+    /**
+     * Subjects, genres or shelves the publication belongs to.
+     */
+    categories?: Category[];
+    /**
+     * Series this publication is part of.
+     */
+    series?: Series;
+    /**
+     * Number of pages, when the source knows.
+     */
+    pageCount?: number;
+    /**
+     * Licence or copyright statement, as free text.
+     */
+    rights?: string;
+    /**
+     * Identifiers this publication is known by elsewhere, such as ISBNs.
+     */
+    identifiers?: Identifier[];
+    /**
+     * Average rating, on a 0 to 5 scale.
+     */
+    rating?: number;
+    /**
      * Id from third party service this Publication was retrieved from.
+     *
+     * Set it to give the publication a url of its own: it is both what
+     * ReaderGata links to and the value it hands back to
+     * `onGetPublicationDetails`.
      */
     apiId?: string;
     sources?: PublicationSource[];
@@ -95,19 +156,82 @@ declare global {
     originalUrl?: string;
   }
 
+  interface Category {
+    /**
+     * Human readable name of the category.
+     */
+    name: string;
+    /**
+     * Vocabulary `name` is drawn from, for example a BISAC or OPDS scheme
+     * uri. Leave unset for a free-form tag.
+     */
+    scheme?: string;
+  }
+
+  interface Series {
+    /**
+     * Name of the series.
+     */
+    name: string;
+    /**
+     * Position within the series, counting from 1.
+     */
+    position?: number;
+  }
+
+  interface Identifier {
+    /**
+     * Scheme the identifier belongs to, lowercase: "isbn", "issn", "doi",
+     * "asin", "oclc", "uuid".
+     */
+    type: string;
+    /**
+     * The identifier itself.
+     */
+    value: string;
+  }
+
+  /**
+   * How a source is obtained, following the OPDS acquisition relations.
+   */
+  type AcquisitionType =
+    | "open-access"
+    | "borrow"
+    | "buy"
+    | "sample"
+    | "subscribe";
+
   interface PublicationSource {
     /**
      * Label of publication
      */
     name?: string;
     /**
-     * Url that publication can be retrieved from.
+     * Url the publication can be retrieved from, or any token the plugin can
+     * resolve: ReaderGata treats it as opaque and hands it straight back to
+     * `onGetPublicationSource`.
      */
     source: string;
     /**
      * Type of publication. for example, ebook, pdf, etc.
      */
     type?: string;
+    /**
+     * Size of the file in bytes.
+     */
+    size?: number;
+    /**
+     * Cost of acquiring this source, in `currency`. Leave unset when free.
+     */
+    price?: number;
+    /**
+     * ISO 4217 code for `price`, for example "USD".
+     */
+    currency?: string;
+    /**
+     * How this source is obtained. Treated as "open-access" when unset.
+     */
+    acquisitionType?: AcquisitionType;
   }
 
   interface Author {
@@ -115,6 +239,10 @@ declare global {
      * Name of author
      */
     name: string;
+    /**
+     * Page about the author on the third party service.
+     */
+    url?: string;
   }
 
   interface NotificationMessage {
@@ -139,7 +267,7 @@ declare global {
     /**
      * Current page to retrieve.
      */
-    pageInfo?: PageInfo;
+    pageInfo?: PageRequest;
     /**
      * Filter values the user chose, keyed by `Filter.id`. Only ids the feed
      * advertised in its `filterInfo` appear here.
@@ -147,6 +275,28 @@ declare global {
     filters?: Record<string, string>;
   }
 
+  /**
+   * The page ReaderGata is asking a plugin for.
+   *
+   * Only `offset` is certain. The page a user is on lives in the url, so a
+   * link straight into the middle of a feed arrives with no page size in
+   * hand: the plugin picks its own and reports it back in `PageInfo`.
+   */
+  interface PageRequest {
+    /**
+     * Offset into the total results of the first item wanted.
+     */
+    offset: number;
+    /**
+     * Page size ReaderGata last saw this feed use, when it has seen one.
+     * Advisory only.
+     */
+    resultsPerPage?: number;
+  }
+
+  /**
+   * The page a plugin returned.
+   */
   interface PageInfo {
     /**
      * Total number of results returned
@@ -192,7 +342,7 @@ declare global {
     /**
      * Current page to search.
      */
-    pageInfo?: PageInfo;
+    pageInfo?: PageRequest;
     /**
      * Filter values the user chose, keyed by `Filter.id`. Only ids the feed
      * advertised in its `filterInfo` appear here.
@@ -200,13 +350,16 @@ declare global {
     filters?: Record<string, string>;
   }
 
-  interface GetPublicationRequest {
+  interface GetPublicationSourceRequest {
+    /**
+     * The `PublicationSource.source` the user chose, verbatim.
+     */
     source: string;
   }
 
   type SourceType = "url" | "binary";
 
-  interface GetPublicationResponse {
+  interface GetPublicationSourceResponse {
     /**
      * Binary data or url for the pdf/epub
      */
@@ -216,6 +369,13 @@ declare global {
      * If undefined, source will be treated as binary data
      */
     sourceType?: SourceType;
+  }
+
+  interface GetPublicationDetailsRequest {
+    /**
+     * `Publication.apiId` of the publication to describe.
+     */
+    apiId: string;
   }
 
   type CatalogFeed = {

@@ -1,82 +1,76 @@
----
-id: "Manifest"
-title: "Interface: Manifest"
-sidebar_label: "Manifest"
-sidebar_position: 0
-custom_edit_url: null
----
+# Interface: Manifest
 
 ## Properties
 
-### alias
+### alias?
 
-• `Optional` **alias**: `string`
+> `optional` **alias?**: `string`
 
 Short, readable name requested for use in ReaderGata urls,
 for example `/s/opds/feed`. Only a request: plugin ids remain the
 identity, and ReaderGata may assign a different alias if this one is
 already taken or the user renames it.
 
-___
+***
 
-### authentication
+### authentication?
 
-• `Optional` **authentication**: [`ManifestAuthentication`](ManifestAuthentication.md)
+> `optional` **authentication?**: [`ManifestAuthentication`](ManifestAuthentication.md)
 
-___
+***
 
-### description
+### description?
 
-• `Optional` **description**: `string`
+> `optional` **description?**: `string`
 
-___
+***
 
-### homepage
+### homepage?
 
-• `Optional` **homepage**: `string`
+> `optional` **homepage?**: `string`
 
-___
+***
 
-### id
+### id?
 
-• `Optional` **id**: `string`
+> `optional` **id?**: `string`
 
-___
+***
 
 ### name
 
-• **name**: `string`
+> **name**: `string`
 
-___
+***
 
-### options
+### options?
 
-• `Optional` **options**: `string` \| [`ManifestOptions`](ManifestOptions.md)
+> `optional` **options?**: `string` \| [`ManifestOptions`](ManifestOptions.md)
 
-___
+***
 
 ### script
 
-• **script**: `string`
+> **script**: `string`
 
-___
+***
 
-### siteMatch
+### siteMatch?
 
-• `Optional` **siteMatch**: `string`[]
+> `optional` **siteMatch?**: `string`[]
 
 Url match patterns for the sites this plugin provides content for.
 Used by the InfoGata extension to offer opening a matching page
 in ReaderGata.
 
-___
+***
 
-### updateUrl
+### updateUrl?
 
-• `Optional` **updateUrl**: `string`
+> `optional` **updateUrl?**: `string`
 
-___
+***
 
-### version
+### version?
 
-• `Optional` **version**: `string`
+> `optional` **version?**: `string`

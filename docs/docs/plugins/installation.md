@@ -16,4 +16,4 @@ In https://www.readergata.com/plugins click the button `LOAD PLUGIN FROM URL` an
 
 It is possible to link directly to a plugin from readergata:
 
-https&#65279;://www&#46;readerogata&#46;com/plugininstall?manifestUrl={url}
+https&#65279;://www&#46;readergata&#46;com/plugininstall?manifestUrl=\{url\}

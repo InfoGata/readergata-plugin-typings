@@ -1,42 +1,36 @@
----
-id: "SearchRequest"
-title: "Interface: SearchRequest"
-sidebar_label: "SearchRequest"
-sidebar_position: 0
-custom_edit_url: null
----
+# Interface: SearchRequest
 
 ## Properties
 
-### apiId
+### apiId?
 
-• `Optional` **apiId**: `string`
+> `optional` **apiId?**: `string`
 
-___
+***
 
-### filters
+### filters?
 
-• `Optional` **filters**: `Record`<`string`, `string`\>
+> `optional` **filters?**: `Record`\<`string`, `string`\>
 
 Filter values the user chose, keyed by `Filter.id`. Only ids the feed
 advertised in its `filterInfo` appear here.
 
-___
+***
 
-### pageInfo
+### pageInfo?
 
-• `Optional` **pageInfo**: [`PageRequest`](PageRequest.md)
+> `optional` **pageInfo?**: [`PageRequest`](PageRequest.md)
 
 Current page to search.
 
-___
+***
 
 ### query
 
-• **query**: `string`
+> **query**: `string`
 
-___
+***
 
-### searchInfo
+### searchInfo?
 
-• `Optional` **searchInfo**: `string`
+> `optional` **searchInfo?**: `string`

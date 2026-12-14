@@ -1,37 +1,31 @@
----
-id: "Catalog"
-title: "Interface: Catalog"
-sidebar_label: "Catalog"
-sidebar_position: 0
-custom_edit_url: null
----
+# Interface: Catalog
 
 ## Properties
 
-### apiId
+### apiId?
 
-• `Optional` **apiId**: `string`
+> `optional` **apiId?**: `string`
 
 Id from third party service this Catalog was retrieved from.
 
-___
+***
 
-### id
+### id?
 
-• `Optional` **id**: `string`
+> `optional` **id?**: `string`
 
-___
+***
 
 ### name
 
-• **name**: `string`
+> **name**: `string`
 
 Name of catalog
 
-___
+***
 
-### pluginId
+### pluginId?
 
-• `Optional` **pluginId**: `string`
+> `optional` **pluginId?**: `string`
 
 Plugin Id of plugin where Catalog was retrieved from. Set by ReaderGata.

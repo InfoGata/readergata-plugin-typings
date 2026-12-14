@@ -35,7 +35,7 @@ There is no test suite, linter, or formatter — `tsc` is the whole verification
 
 ## Docs site (`docs/`)
 
-Docusaurus 2 site published to GitHub Pages at `https://infogata.github.io/readergata-plugin-typings/`. It has its own `package.json`/`node_modules` — an independent install from the root.
+Docusaurus 3 site published to GitHub Pages at `https://infogata.github.io/readergata-plugin-typings/`. It has its own `package.json`/`node_modules` — an independent install from the root.
 
 `docs/docs/plugins/api/**` is **generated** by `docusaurus-plugin-typedoc` from `../index.d.ts` (see the `plugins` array at the bottom of `docs/docusaurus.config.js`) and is committed to git. After changing `index.d.ts`, run `cd docs && npm start` (or `npm run build`) to regenerate those markdown files and commit them, otherwise the published API reference drifts from the types. Hand-written pages (`intro.md`, `plugins/installation.md`, `plugins/plugin-manifest.md`) are edited directly — `plugin-manifest.md` documents the `Manifest` fields prose-style and must be updated by hand alongside the interface. Deploy is manual via `npm run deploy`; no CI workflow builds the docs.
 

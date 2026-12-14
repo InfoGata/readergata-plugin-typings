@@ -1,24 +1,18 @@
----
-id: "GetPublicationSourceResponse"
-title: "Interface: GetPublicationSourceResponse"
-sidebar_label: "GetPublicationSourceResponse"
-sidebar_position: 0
-custom_edit_url: null
----
+# Interface: GetPublicationSourceResponse
 
 ## Properties
 
 ### source
 
-• **source**: `string`
+> **source**: `string`
 
 Binary data or url for the pdf/epub
 
-___
+***
 
-### sourceType
+### sourceType?
 
-• `Optional` **sourceType**: [`SourceType`](../#sourcetype)
+> `optional` **sourceType?**: [`SourceType`](../type-aliases/SourceType.md)
 
 Whether source is a url or binary data
 If undefined, source will be treated as binary data

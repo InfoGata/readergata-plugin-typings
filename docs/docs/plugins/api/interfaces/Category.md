@@ -1,24 +1,18 @@
----
-id: "Category"
-title: "Interface: Category"
-sidebar_label: "Category"
-sidebar_position: 0
-custom_edit_url: null
----
+# Interface: Category
 
 ## Properties
 
 ### name
 
-• **name**: `string`
+> **name**: `string`
 
 Human readable name of the category.
 
-___
+***
 
-### scheme
+### scheme?
 
-• `Optional` **scheme**: `string`
+> `optional` **scheme?**: `string`
 
 Vocabulary `name` is drawn from, for example a BISAC or OPDS scheme
 uri. Leave unset for a free-form tag.

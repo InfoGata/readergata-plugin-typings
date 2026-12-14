@@ -1,142 +1,137 @@
----
-id: "Application"
-title: "Interface: Application"
-sidebar_label: "Application"
-sidebar_position: 0
-custom_edit_url: null
----
+# Interface: Application
 
 ## Properties
 
 ### networkRequest
 
-• **networkRequest**: (`input`: `RequestInfo` \| `URL`, `init?`: `RequestInit`) => `Promise`<`Response`\>
-
-#### Type declaration
-
-▸ (`input`, `init?`): `Promise`<`Response`\>
+> **networkRequest**: (`input`, `init?`) => `Promise`\<`Response`\>
 
 Make a networkRequest from parent ReaderGata frame rather from plugin frame.
 
-##### Parameters
+[MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/fetch)
 
-| Name | Type |
-| :------ | :------ |
-| `input` | `RequestInfo` \| `URL` |
-| `init?` | `RequestInit` |
+#### Parameters
 
-##### Returns
+##### input
 
-`Promise`<`Response`\>
+`RequestInfo` \| `URL`
+
+##### init?
+
+`RequestInit`
+
+#### Returns
+
+`Promise`\<`Response`\>
 
 ## Methods
 
-### createNotification
+### createNotification()
 
-▸ **createNotification**(`notification`): `Promise`<`void`\>
+> **createNotification**(`notification`): `Promise`\<`void`\>
 
 Show user a notification on the bottom left of the screen
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `notification` | [`NotificationMessage`](NotificationMessage.md) |
+##### notification
+
+[`NotificationMessage`](NotificationMessage.md)
 
 #### Returns
 
-`Promise`<`void`\>
+`Promise`\<`void`\>
 
-___
+***
 
-### getCorsProxy
+### getCorsProxy()
 
-▸ **getCorsProxy**(): `Promise`<`undefined` \| `string`\>
+> **getCorsProxy**(): `Promise`\<`string` \| `undefined`\>
 
 Get cors proxy configured in settings.
 
 #### Returns
 
-`Promise`<`undefined` \| `string`\>
+`Promise`\<`string` \| `undefined`\>
 
-___
+***
 
-### getTheme
+### getTheme()
 
-▸ **getTheme**(): `Promise`<[`Theme`](../#theme)\>
+> **getTheme**(): `Promise`\<[`Theme`](../type-aliases/Theme.md)\>
 
 Returns the user's current theme
 
 #### Returns
 
-`Promise`<[`Theme`](../#theme)\>
+`Promise`\<[`Theme`](../type-aliases/Theme.md)\>
 
-___
+***
 
-### isLoggedIn
+### isLoggedIn()
 
-▸ **isLoggedIn**(): `Promise`<`boolean`\>
+> **isLoggedIn**(): `Promise`\<`boolean`\>
 
 Returns true if thec user has been to logged in based in what is in
 authentication in the manifest
 
 #### Returns
 
-`Promise`<`boolean`\>
+`Promise`\<`boolean`\>
 
-___
+***
 
-### isNetworkRequestCorsDisabled
+### isNetworkRequestCorsDisabled()
 
-▸ **isNetworkRequestCorsDisabled**(): `Promise`<`boolean`\>
+> **isNetworkRequestCorsDisabled**(): `Promise`\<`boolean`\>
 
 Used to determine whether requests from networkRequest are restricted by CORs.
 
 #### Returns
 
-`Promise`<`boolean`\>
+`Promise`\<`boolean`\>
 
-___
+***
 
-### onChangeTheme
+### onChangeTheme()?
 
-▸ `Optional` **onChangeTheme**(`theme`): `Promise`<`void`\>
+> `optional` **onChangeTheme**(`theme`): `Promise`\<`void`\>
 
 Callback method that is called after a users changes theme
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `theme` | [`Theme`](../#theme) |
+##### theme
+
+[`Theme`](../type-aliases/Theme.md)
 
 #### Returns
 
-`Promise`<`void`\>
+`Promise`\<`void`\>
 
-___
+***
 
-### onGetFeed
+### onGetFeed()?
 
-▸ `Optional` **onGetFeed**(`request`): `Promise`<[`Feed`](../#feed)\>
+> `optional` **onGetFeed**(`request`): `Promise`\<[`Feed`](../type-aliases/Feed.md)\>
 
 Callback method to retreive catalogs and lists of publications
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `request` | [`GetFeedRequest`](GetFeedRequest.md) |
+##### request
+
+[`GetFeedRequest`](GetFeedRequest.md)
 
 #### Returns
 
-`Promise`<[`Feed`](../#feed)\>
+`Promise`\<[`Feed`](../type-aliases/Feed.md)\>
 
-___
+***
 
-### onGetPublicationDetails
+### onGetPublicationDetails()?
 
-▸ `Optional` **onGetPublicationDetails**(`request`): `Promise`<[`Publication`](Publication.md)\>
+> `optional` **onGetPublicationDetails**(`request`): `Promise`\<[`Publication`](Publication.md)\>
 
 Callback method to get the full metadata of a single publication from
 its `apiId`.
@@ -148,107 +143,107 @@ ReaderGata has no other way to turn an `apiId` back into a `Publication`.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `request` | [`GetPublicationDetailsRequest`](GetPublicationDetailsRequest.md) |
+##### request
+
+[`GetPublicationDetailsRequest`](GetPublicationDetailsRequest.md)
 
 #### Returns
 
-`Promise`<[`Publication`](Publication.md)\>
+`Promise`\<[`Publication`](Publication.md)\>
 
-___
+***
 
-### onGetPublicationSource
+### onGetPublicationSource()?
 
-▸ `Optional` **onGetPublicationSource**(`request`): `Promise`<[`GetPublicationSourceResponse`](GetPublicationSourceResponse.md)\>
+> `optional` **onGetPublicationSource**(`request`): `Promise`\<[`GetPublicationSourceResponse`](GetPublicationSourceResponse.md)\>
 
 Callback method to resolve a `PublicationSource` the user chose into the
 bytes or url ReaderGata opens.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `request` | [`GetPublicationSourceRequest`](GetPublicationSourceRequest.md) |
+##### request
+
+[`GetPublicationSourceRequest`](GetPublicationSourceRequest.md)
 
 #### Returns
 
-`Promise`<[`GetPublicationSourceResponse`](GetPublicationSourceResponse.md)\>
+`Promise`\<[`GetPublicationSourceResponse`](GetPublicationSourceResponse.md)\>
 
-___
+***
 
-### onPostLogin
+### onPostLogin()?
 
-▸ `Optional` **onPostLogin**(): `Promise`<`void`\>
+> `optional` **onPostLogin**(): `Promise`\<`void`\>
 
 Callback method that is called after the user has logged in
 
 #### Returns
 
-`Promise`<`void`\>
+`Promise`\<`void`\>
 
-___
+***
 
-### onPostLogout
+### onPostLogout()?
 
-▸ `Optional` **onPostLogout**(): `Promise`<`void`\>
+> `optional` **onPostLogout**(): `Promise`\<`void`\>
 
 Callback method that is called after the user has logged out
 
 #### Returns
 
-`Promise`<`void`\>
+`Promise`\<`void`\>
 
-___
+***
 
-### onSearch
+### onSearch()?
 
-▸ `Optional` **onSearch**(`request`): `Promise`<[`Feed`](../#feed)\>
+> `optional` **onSearch**(`request`): `Promise`\<[`Feed`](../type-aliases/Feed.md)\>
 
 Callback method to search for publications
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `request` | [`SearchRequest`](SearchRequest.md) |
+##### request
+
+[`SearchRequest`](SearchRequest.md)
 
 #### Returns
 
-`Promise`<[`Feed`](../#feed)\>
+`Promise`\<[`Feed`](../type-aliases/Feed.md)\>
 
-___
+***
 
-### onUiMessage
+### onUiMessage()?
 
-▸ `Optional` **onUiMessage**(`message`): `Promise`<`void`\>
+> `optional` **onUiMessage**(`message`): `Promise`\<`void`\>
 
 Callback method that recieves parent.postMessage requests from UI frames.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `message` | `any` |
+##### message
+
+`any`
 
 #### Returns
 
-`Promise`<`void`\>
+`Promise`\<`void`\>
 
-___
+***
 
-### postUiMessage
+### postUiMessage()
 
-▸ **postUiMessage**(`msg`): `Promise`<`void`\>
+> **postUiMessage**(`msg`): `Promise`\<`void`\>
 
 Sends a message to ui frames like `options` in `manifest.json`.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `msg` | `any` |
+##### msg
+
+`any`
 
 #### Returns
 
-`Promise`<`void`\>
+`Promise`\<`void`\>

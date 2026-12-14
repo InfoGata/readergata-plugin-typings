@@ -1,23 +1,17 @@
----
-id: "Series"
-title: "Interface: Series"
-sidebar_label: "Series"
-sidebar_position: 0
-custom_edit_url: null
----
+# Interface: Series
 
 ## Properties
 
 ### name
 
-• **name**: `string`
+> **name**: `string`
 
 Name of the series.
 
-___
+***
 
-### position
+### position?
 
-• `Optional` **position**: `number`
+> `optional` **position?**: `number`
 
 Position within the series, counting from 1.

@@ -1,65 +1,59 @@
----
-id: "PublicationSource"
-title: "Interface: PublicationSource"
-sidebar_label: "PublicationSource"
-sidebar_position: 0
-custom_edit_url: null
----
+# Interface: PublicationSource
 
 ## Properties
 
-### acquisitionType
+### acquisitionType?
 
-• `Optional` **acquisitionType**: [`AcquisitionType`](../#acquisitiontype)
+> `optional` **acquisitionType?**: [`AcquisitionType`](../type-aliases/AcquisitionType.md)
 
 How this source is obtained. Treated as "open-access" when unset.
 
-___
+***
 
-### currency
+### currency?
 
-• `Optional` **currency**: `string`
+> `optional` **currency?**: `string`
 
 ISO 4217 code for `price`, for example "USD".
 
-___
+***
 
-### name
+### name?
 
-• `Optional` **name**: `string`
+> `optional` **name?**: `string`
 
 Label of publication
 
-___
+***
 
-### price
+### price?
 
-• `Optional` **price**: `number`
+> `optional` **price?**: `number`
 
 Cost of acquiring this source, in `currency`. Leave unset when free.
 
-___
+***
 
-### size
+### size?
 
-• `Optional` **size**: `number`
+> `optional` **size?**: `number`
 
 Size of the file in bytes.
 
-___
+***
 
 ### source
 
-• **source**: `string`
+> **source**: `string`
 
 Url the publication can be retrieved from, or any token the plugin can
 resolve: ReaderGata treats it as opaque and hands it straight back to
 `onGetPublicationSource`.
 
-___
+***
 
-### type
+### type?
 
-• `Optional` **type**: `string`
+> `optional` **type?**: `string`
 
 Type of publication. for example, ebook, pdf, etc.

@@ -1,23 +1,17 @@
----
-id: "Author"
-title: "Interface: Author"
-sidebar_label: "Author"
-sidebar_position: 0
-custom_edit_url: null
----
+# Interface: Author
 
 ## Properties
 
 ### name
 
-• **name**: `string`
+> **name**: `string`
 
 Name of author
 
-___
+***
 
-### url
+### url?
 
-• `Optional` **url**: `string`
+> `optional` **url?**: `string`
 
 Page about the author on the third party service.

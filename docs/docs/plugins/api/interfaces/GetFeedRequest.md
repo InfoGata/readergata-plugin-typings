@@ -1,30 +1,24 @@
----
-id: "GetFeedRequest"
-title: "Interface: GetFeedRequest"
-sidebar_label: "GetFeedRequest"
-sidebar_position: 0
-custom_edit_url: null
----
+# Interface: GetFeedRequest
 
 ## Properties
 
-### apiId
+### apiId?
 
-• `Optional` **apiId**: `string`
+> `optional` **apiId?**: `string`
 
-___
+***
 
-### filters
+### filters?
 
-• `Optional` **filters**: `Record`<`string`, `string`\>
+> `optional` **filters?**: `Record`\<`string`, `string`\>
 
 Filter values the user chose, keyed by `Filter.id`. Only ids the feed
 advertised in its `filterInfo` appear here.
 
-___
+***
 
-### pageInfo
+### pageInfo?
 
-• `Optional` **pageInfo**: [`PageRequest`](PageRequest.md)
+> `optional` **pageInfo?**: [`PageRequest`](PageRequest.md)
 
 Current page to retrieve.

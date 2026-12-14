@@ -1,10 +1,4 @@
----
-id: "PageRequest"
-title: "Interface: PageRequest"
-sidebar_label: "PageRequest"
-sidebar_position: 0
-custom_edit_url: null
----
+# Interface: PageRequest
 
 The page ReaderGata is asking a plugin for.
 
@@ -16,15 +10,15 @@ hand: the plugin picks its own and reports it back in `PageInfo`.
 
 ### offset
 
-• **offset**: `number`
+> **offset**: `number`
 
 Offset into the total results of the first item wanted.
 
-___
+***
 
-### resultsPerPage
+### resultsPerPage?
 
-• `Optional` **resultsPerPage**: `number`
+> `optional` **resultsPerPage?**: `number`
 
 Page size ReaderGata last saw this feed use, when it has seen one.
 Advisory only.

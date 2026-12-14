@@ -1,15 +1,9 @@
----
-id: "GetPublicationDetailsRequest"
-title: "Interface: GetPublicationDetailsRequest"
-sidebar_label: "GetPublicationDetailsRequest"
-sidebar_position: 0
-custom_edit_url: null
----
+# Interface: GetPublicationDetailsRequest
 
 ## Properties
 
 ### apiId
 
-• **apiId**: `string`
+> **apiId**: `string`
 
 `Publication.apiId` of the publication to describe.

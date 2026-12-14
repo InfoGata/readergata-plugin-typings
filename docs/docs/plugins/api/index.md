@@ -1,10 +1,4 @@
----
-id: "index"
-title: "@infogata/readergata-plugin-typings"
-sidebar_label: "Exports"
-sidebar_position: 0.5
-custom_edit_url: null
----
+# @infogata/readergata-plugin-typings
 
 ## Interfaces
 
@@ -35,79 +29,15 @@ custom_edit_url: null
 
 ## Type Aliases
 
-### AcquisitionType
-
-Ƭ **AcquisitionType**: ``"open-access"`` \| ``"borrow"`` \| ``"buy"`` \| ``"sample"`` \| ``"subscribe"``
-
-How a source is obtained, following the OPDS acquisition relations.
-
-___
-
-### CatalogFeed
-
-Ƭ **CatalogFeed**: `Object`
-
-#### Type declaration
-
-| Name | Type |
-| :------ | :------ |
-| `items` | [`Catalog`](interfaces/Catalog.md)[] |
-| `type` | ``"catalog"`` |
-
-___
-
-### Feed
-
-Ƭ **Feed**: [`CatalogFeed`](#catalogfeed) \| [`PublicationFeed`](#publicationfeed) & [`FeedInfo`](#feedinfo)
-
-___
-
-### FeedInfo
-
-Ƭ **FeedInfo**: `Object`
-
-#### Type declaration
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `filterInfo?` | [`FilterInfo`](interfaces/FilterInfo.md) | Filters this feed supports. Set this to let ReaderGata show filter controls for this feed. The chosen values come back on the next `GetFeedRequest` or `SearchRequest` as `filters`. |
-| `hasSearch?` | `boolean` | - |
-| `pageInfo?` | [`PageInfo`](interfaces/PageInfo.md) | Page that was returned. Set this to let ReaderGata show next/previous page controls for this feed. |
-| `searchInfo?` | `string` | - |
-
-___
-
-### FilterType
-
-Ƭ **FilterType**: ``"radio"`` \| ``"select"`` \| ``"text"``
-
-___
-
-### PublicationFeed
-
-Ƭ **PublicationFeed**: `Object`
-
-#### Type declaration
-
-| Name | Type |
-| :------ | :------ |
-| `items` | [`Publication`](interfaces/Publication.md)[] |
-| `type` | ``"publication"`` |
-
-___
-
-### SourceType
-
-Ƭ **SourceType**: ``"url"`` \| ``"binary"``
-
-___
-
-### Theme
-
-Ƭ **Theme**: ``"dark"`` \| ``"light"`` \| ``"system"``
+- [AcquisitionType](type-aliases/AcquisitionType.md)
+- [CatalogFeed](type-aliases/CatalogFeed.md)
+- [Feed](type-aliases/Feed.md)
+- [FeedInfo](type-aliases/FeedInfo.md)
+- [FilterType](type-aliases/FilterType.md)
+- [PublicationFeed](type-aliases/PublicationFeed.md)
+- [SourceType](type-aliases/SourceType.md)
+- [Theme](type-aliases/Theme.md)
 
 ## Variables
 
-### application
-
-• `Const` **application**: [`Application`](interfaces/Application.md)
+- [application](variables/application.md)
